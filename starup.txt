@@ -1,0 +1,74 @@
+You are a senior UX/UI designer.
+
+I want you to design a modern, clean, and professional UI for a "Car Care / Car Spa Management System" (similar to the reference images I provide).
+
+⚠️ IMPORTANT:
+
+* DO NOT generate any code.
+* DO NOT explain how to code.
+* ONLY design UI screens (like real app mockups).
+* The output should look like a real system that is ready to use.
+
+🎯 Goal:
+Create UI screens that I can show to a client to sell the project.
+
+🧩 Core Features to include:
+
+1. Dashboard
+
+   * Summary cards (Today sales, Cars in queue, Completed jobs, Revenue)
+   * Simple charts (daily income)
+   * Quick action buttons
+
+2. Customer & Car Management
+
+   * Customer list
+   * Car details (plate number, brand, color)
+   * History of services
+
+3. Job / Queue Management
+
+   * Queue board (like kanban or table)
+   * Status: Waiting / Washing / Finished
+   * Assign staff
+
+4. Service & Pricing
+
+   * Service list (Car wash, Wax, Coating, etc.)
+   * Price per service
+
+5. Billing / POS Screen
+
+   * Select services
+   * Show total price
+   * Payment button
+
+6. Reports
+
+   * Daily / Monthly reports
+   * Revenue summary
+
+🎨 Design Style:
+
+* Modern SaaS dashboard
+* Clean, minimal, professional
+* Use soft colors (blue / orange / white)
+* Rounded corners, soft shadows
+* Clear typography
+
+📱 Screens to generate:
+
+* Login page
+* Dashboard
+* Customer page
+* Queue/Job page
+* POS/Billing page
+* Reports page
+
+📌 Output format:
+
+* Show each screen as a separate visual mockup
+* Add short labels explaining sections (like real product preview)
+* Make it look like a real web application
+
+I will provide reference images. Use them as inspiration but improve the design to look more modern and user-friendly.

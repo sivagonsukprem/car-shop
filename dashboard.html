@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - Sakonwatt SKT Autocar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box"><i class="fas fa-car"></i></div>
+      <div class="logo-text"><h2>Sakonwatt SKT Autocar</h2><p>ระบบจัดการร้านขายรถ</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">หลัก</div>
+        <a class="nav-item active" data-page="dashboard" href="dashboard.html"><i class="fas fa-th-large"></i> แดชบอร์ด</a>
+        <a class="nav-item" data-page="cars" href="cars.html"><i class="fas fa-car"></i> รถยนต์</a>
+        <a class="nav-item" data-page="customers" href="customers.html"><i class="fas fa-users"></i> ลูกค้า</a>
+        <a class="nav-item" data-page="queue" href="queue.html"><i class="fas fa-tasks"></i> คิว / งาน <span class="nav-badge">5</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">การขาย</div>
+        <a class="nav-item" data-page="pos" href="pos.html"><i class="fas fa-cash-register"></i> จุดขาย (POS)</a>
+        <a class="nav-item" data-page="appointments" href="appointments.html"><i class="fas fa-calendar-check"></i> นัดหมาย</a>
+        <a class="nav-item" data-page="services" href="services.html"><i class="fas fa-cogs"></i> บริการ & ราคา</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">รายงาน</div>
+        <a class="nav-item" data-page="reports" href="reports.html"><i class="fas fa-chart-bar"></i> รายงาน</a>
+        <a class="nav-item" data-page="branches" href="#"><i class="fas fa-map-marker-alt"></i> สาขา</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-detail">
+          <div class="name">Admin</div>
+          <div class="role">ผู้ดูแลระบบ</div>
+        </div>
+        <button class="logout-btn" onclick="location.href='index.html'" title="ออกจากระบบ">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>แดชบอร์ด</h1>
+        <p>ภาพรวมธุรกิจวันนี้ — วันพุธที่ 18 มีนาคม 2569</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" onclick="location.href='cars.html'">
+          <i class="fas fa-car"></i> รถยนต์
+        </button>
+        <button class="topbar-btn" onclick="location.href='customers.html'">
+          <i class="fas fa-user-plus"></i> ลูกค้า
+        </button>
+        <div class="topbar-icon-btn" title="การแจ้งเตือน">
+          <i class="fas fa-bell"></i>
+          <span class="notif-dot"></span>
+        </div>
+        <button class="topbar-btn primary" onclick="openModal('addCarModal')">
+          <i class="fas fa-plus"></i> เพิ่มรถใหม่
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- STAT CARDS -->
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-car"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">รถทั้งหมด</div>
+            <div class="stat-value">48</div>
+            <div class="stat-sub flex gap-8">
+              <span class="stat-trend up"><i class="fas fa-arrow-up"></i> +3 สัปดาห์นี้</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">พร้อมขาย</div>
+            <div class="stat-value">32</div>
+            <div class="stat-sub"><span class="stat-trend up">67% ของสต็อก</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon gold"><i class="fas fa-bookmark"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">จองแล้ว</div>
+            <div class="stat-value">8</div>
+            <div class="stat-sub"><span class="stat-trend up"><i class="fas fa-arrow-up"></i> +2 วันนี้</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fas fa-tag"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">ขายแล้วเดือนนี้</div>
+            <div class="stat-value">12</div>
+            <div class="stat-sub"><span class="stat-trend up">฿14.8M รายได้</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="grid-3 mb-20">
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-chart-line card-icon"></i>
+            <h3>รายได้รายวัน (7 วันล่าสุด)</h3>
+            <button class="card-action"><i class="fas fa-download"></i> ส่งออก</button>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="revenueChart"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-chart-pie card-icon"></i>
+            <h3>สถานะรถ</h3>
+          </div>
+          <div class="card-body">
+            <div class="donut-wrap">
+              <svg id="statusDonut" width="120" height="120" viewBox="0 0 120 120" class="donut-svg"></svg>
+              <div class="donut-legend">
+                <div class="legend-item"><span class="legend-dot" style="background:#2ecc71"></span><span style="color:#aaa">พร้อมขาย</span><strong style="margin-left:auto;padding-left:16px">32</strong></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#f39c12"></span><span style="color:#aaa">จองแล้ว</span><strong style="margin-left:auto;padding-left:16px">8</strong></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#e74c3c"></span><span style="color:#aaa">ขายแล้ว</span><strong style="margin-left:auto;padding-left:16px">5</strong></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#3498db"></span><span style="color:#aaa">รอเข้า</span><strong style="margin-left:auto;padding-left:16px">3</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="grid-2">
+        <!-- RECENT CARS -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-car card-icon"></i>
+            <h3>รถที่เพิ่มล่าสุด</h3>
+            <button class="card-action" onclick="location.href='cars.html'">ดูทั้งหมด <i class="fas fa-arrow-right"></i></button>
+          </div>
+          <div class="card-body" style="padding:0">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>รถยนต์</th><th>ทะเบียน</th><th>ราคา</th><th>สถานะ</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="flex-center gap-8">
+                        <div style="width:36px;height:36px;border-radius:8px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:16px">🚗</div>
+                        <div><div class="text-bold">Toyota Camry 2024</div><div class="text-muted" style="font-size:11px">สีขาว · อัตโนมัติ</div></div>
+                      </div>
+                    </td>
+                    <td><span class="car-plate">กก 1234</span></td>
+                    <td class="text-primary text-bold">฿1,250,000</td>
+                    <td><span class="badge available">พร้อมขาย</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="flex-center gap-8">
+                        <div style="width:36px;height:36px;border-radius:8px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:16px">🚙</div>
+                        <div><div class="text-bold">Honda Civic 2023</div><div class="text-muted" style="font-size:11px">สีดำ · อัตโนมัติ</div></div>
+                      </div>
+                    </td>
+                    <td><span class="car-plate">ขข 5678</span></td>
+                    <td class="text-primary text-bold">฿850,000</td>
+                    <td><span class="badge reserved">จองแล้ว</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="flex-center gap-8">
+                        <div style="width:36px;height:36px;border-radius:8px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:16px">🚕</div>
+                        <div><div class="text-bold">BMW 320i 2022</div><div class="text-muted" style="font-size:11px">สีเงิน · อัตโนมัติ</div></div>
+                      </div>
+                    </td>
+                    <td><span class="car-plate">คค 9012</span></td>
+                    <td class="text-primary text-bold">฿2,100,000</td>
+                    <td><span class="badge available">พร้อมขาย</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="flex-center gap-8">
+                        <div style="width:36px;height:36px;border-radius:8px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:16px">🛻</div>
+                        <div><div class="text-bold">Ford Ranger 2024</div><div class="text-muted" style="font-size:11px">สีแดง · Manual</div></div>
+                      </div>
+                    </td>
+                    <td><span class="car-plate">งง 3456</span></td>
+                    <td class="text-primary text-bold">฿980,000</td>
+                    <td><span class="badge sold">ขายแล้ว</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT ACTIVITIES -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-history card-icon"></i>
+            <h3>กิจกรรมล่าสุด</h3>
+          </div>
+          <div class="card-body">
+            <div class="recent-list">
+              <div class="recent-item">
+                <div class="recent-item-icon" style="background:rgba(46,204,113,0.15)"><i class="fas fa-handshake" style="color:#2ecc71"></i></div>
+                <div class="recent-item-body"><h4>ขายรถ Toyota Camry</h4><p>ลูกค้า: คุณสมชาย · 10:30 น.</p></div>
+                <div class="recent-item-value">฿1.25M</div>
+              </div>
+              <div class="recent-item">
+                <div class="recent-item-icon" style="background:rgba(243,156,18,0.15)"><i class="fas fa-bookmark" style="color:#f39c12"></i></div>
+                <div class="recent-item-body"><h4>จอง Honda HR-V</h4><p>ลูกค้า: คุณมาลี · 09:15 น.</p></div>
+                <div class="recent-item-value">฿50,000</div>
+              </div>
+              <div class="recent-item">
+                <div class="recent-item-icon" style="background:rgba(255,107,0,0.15)"><i class="fas fa-car" style="color:#FF6B00"></i></div>
+                <div class="recent-item-body"><h4>เพิ่มรถใหม่ BMW 5-Series</h4><p>สต็อก: สาขาบางนา · 08:45 น.</p></div>
+                <div class="recent-item-value text-muted">เพิ่ม</div>
+              </div>
+              <div class="recent-item">
+                <div class="recent-item-icon" style="background:rgba(52,152,219,0.15)"><i class="fas fa-calendar" style="color:#3498db"></i></div>
+                <div class="recent-item-body"><h4>นัดทดลองขับ Mazda CX-5</h4><p>ลูกค้า: คุณวิไล · พรุ่งนี้ 14:00 น.</p></div>
+                <div class="recent-item-value text-muted">นัดหมาย</div>
+              </div>
+              <div class="recent-item">
+                <div class="recent-item-icon" style="background:rgba(46,204,113,0.15)"><i class="fas fa-dollar-sign" style="color:#2ecc71"></i></div>
+                <div class="recent-item-body"><h4>รับชำระเงินงวดแรก</h4><p>ลูกค้า: คุณประยงค์ · 08:00 น.</p></div>
+                <div class="recent-item-value">฿200,000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="card mt-20">
+        <div class="card-header">
+          <i class="fas fa-bolt card-icon"></i>
+          <h3>การดำเนินการด่วน</h3>
+        </div>
+        <div class="card-body">
+          <div class="quick-actions">
+            <button class="quick-action-btn" onclick="openModal('addCarModal')">
+              <i class="fas fa-car-side"></i> เพิ่มรถใหม่
+            </button>
+            <button class="quick-action-btn" onclick="location.href='customers.html'">
+              <i class="fas fa-user-plus"></i> เพิ่มลูกค้าใหม่
+            </button>
+            <button class="quick-action-btn" onclick="location.href='pos.html'">
+              <i class="fas fa-cash-register"></i> เปิดบิลขาย
+            </button>
+            <button class="quick-action-btn" onclick="location.href='appointments.html'">
+              <i class="fas fa-calendar-plus"></i> สร้างนัดหมาย
+            </button>
+            <button class="quick-action-btn" onclick="location.href='queue.html'">
+              <i class="fas fa-tasks"></i> จัดการคิว
+            </button>
+            <button class="quick-action-btn" onclick="location.href='reports.html'">
+              <i class="fas fa-file-export"></i> ดูรายงาน
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRANCH STATUS -->
+      <div class="card mt-20">
+        <div class="card-header">
+          <i class="fas fa-map-marker-alt card-icon"></i>
+          <h3>สถิติแยกตามสาขา</h3>
+        </div>
+        <div class="card-body" style="padding:0">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>สาขา</th><th>รถทั้งหมด</th><th>พร้อมขาย</th><th>จองแล้ว</th><th>ขายเดือนนี้</th><th>รายได้</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge available">สาขาบางนา</span></td>
+                  <td>20</td><td class="text-success">14</td><td class="text-warning">4</td><td>6</td>
+                  <td class="text-primary text-bold">฿7,200,000</td>
+                </tr>
+                <tr>
+                  <td><span class="badge inprogress">สาขาชิดลม</span></td>
+                  <td>16</td><td class="text-success">11</td><td class="text-warning">3</td><td>4</td>
+                  <td class="text-primary text-bold">฿4,800,000</td>
+                </tr>
+                <tr>
+                  <td><span class="badge warning">สาขาลาดกระบัง</span></td>
+                  <td>12</td><td class="text-success">7</td><td class="text-warning">1</td><td>2</td>
+                  <td class="text-primary text-bold">฿2,800,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ADD CAR MODAL -->
+<div class="modal-overlay" id="addCarModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-car" style="color:var(--primary);margin-right:10px"></i>เพิ่มรถใหม่</h2>
+      <button class="modal-close" onclick="closeModal('addCarModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group-modal">
+          <label>ยี่ห้อ *</label>
+          <input type="text" class="form-control" placeholder="เช่น Toyota"/>
+        </div>
+        <div class="form-group-modal">
+          <label>รุ่น *</label>
+          <input type="text" class="form-control" placeholder="เช่น Camry"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group-modal">
+          <label>ปี</label>
+          <input type="number" class="form-control" value="2026"/>
+        </div>
+        <div class="form-group-modal">
+          <label>สี</label>
+          <input type="text" class="form-control" placeholder="เช่น ขาว"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group-modal">
+          <label>เลขไมล์</label>
+          <input type="number" class="form-control" value="0"/>
+        </div>
+        <div class="form-group-modal">
+          <label>ทะเบียน</label>
+          <input type="text" class="form-control" placeholder="กก 0000"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group-modal">
+          <label>เลขตัวถัง (VIN)</label>
+          <input type="text" class="form-control" placeholder="VIN"/>
+        </div>
+        <div class="form-group-modal">
+          <label>ราคาขาย</label>
+          <input type="number" class="form-control" value="0"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group-modal">
+          <label>สาขา</label>
+          <select class="form-select">
+            <option>-- ไม่ระบุ --</option>
+            <option>สาขาบางนา</option>
+            <option>สาขาชิดลม</option>
+            <option>สาขาลาดกระบัง</option>
+          </select>
+        </div>
+        <div class="form-group-modal">
+          <label>สถานะ</label>
+          <select class="form-select">
+            <option>พร้อมขาย</option>
+            <option>จองแล้ว</option>
+            <option>ขายแล้ว</option>
+            <option>รอเข้า</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group-modal">
+        <label>หมายเหตุ</label>
+        <textarea class="form-control" placeholder="หมายเหตุเพิ่มเติม..."></textarea>
+      </div>
+      <div class="form-group-modal">
+        <label>รูปภาพ</label>
+        <div class="upload-area">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>คลิกเพื่ออัปโหลดรูปภาพ</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('addCarModal')">ยกเลิก</button>
+      <button class="topbar-btn primary" onclick="showToast('บันทึกข้อมูลรถสำเร็จ!');closeModal('addCarModal')">
+        <i class="fas fa-save"></i> เพิ่มรถ
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  // Render charts on load
+  renderBarChart('revenueChart',
+    [320000, 450000, 280000, 620000, 510000, 780000, 430000],
+    ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา']
+  );
+  renderDonutChart('statusDonut', [
+    { value: 32, color: '#2ecc71' },
+    { value: 8,  color: '#f39c12' },
+    { value: 5,  color: '#e74c3c' },
+    { value: 3,  color: '#3498db' },
+  ]);
+</script>
+</body>
+</html>

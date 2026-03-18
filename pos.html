@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>จุดขาย (POS) - Sakonwatt SKT Autocar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box"><i class="fas fa-car"></i></div>
+      <div class="logo-text"><h2>Sakonwatt SKT Autocar</h2><p>ระบบจัดการร้านขายรถ</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">หลัก</div>
+        <a class="nav-item" href="dashboard.html"><i class="fas fa-th-large"></i> แดชบอร์ด</a>
+        <a class="nav-item" href="cars.html"><i class="fas fa-car"></i> รถยนต์</a>
+        <a class="nav-item" href="customers.html"><i class="fas fa-users"></i> ลูกค้า</a>
+        <a class="nav-item" href="queue.html"><i class="fas fa-tasks"></i> คิว / งาน <span class="nav-badge">5</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">การขาย</div>
+        <a class="nav-item active" href="pos.html"><i class="fas fa-cash-register"></i> จุดขาย (POS)</a>
+        <a class="nav-item" href="appointments.html"><i class="fas fa-calendar-check"></i> นัดหมาย</a>
+        <a class="nav-item" href="services.html"><i class="fas fa-cogs"></i> บริการ & ราคา</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">รายงาน</div>
+        <a class="nav-item" href="reports.html"><i class="fas fa-chart-bar"></i> รายงาน</a>
+        <a class="nav-item" href="#"><i class="fas fa-map-marker-alt"></i> สาขา</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-detail"><div class="name">Admin</div><div class="role">ผู้ดูแลระบบ</div></div>
+        <button class="logout-btn" onclick="location.href='index.html'"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title"><h1>จุดขาย (POS)</h1><p>บิลการขาย / รับเงิน / ใบเสร็จ</p></div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" onclick="clearBill()"><i class="fas fa-trash"></i> ล้างบิล</button>
+        <div class="topbar-icon-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="pos-layout">
+
+        <!-- LEFT: PRODUCT/SERVICE PANEL -->
+        <div class="service-panel">
+
+          <!-- CUSTOMER SELECT -->
+          <div class="card">
+            <div class="card-header">
+              <i class="fas fa-user card-icon"></i>
+              <h3>เลือกลูกค้า / รถยนต์</h3>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div>
+                  <label class="form-label" style="margin-bottom:6px;display:block">ลูกค้า</label>
+                  <select class="form-select" onchange="selectCustomer(this.value)">
+                    <option value="">-- เลือกลูกค้า --</option>
+                    <option value="สมชาย มีสุข">สมชาย มีสุข</option>
+                    <option value="มาลี วงษ์ทอง">มาลี วงษ์ทอง</option>
+                    <option value="วิไล ดีงาม">วิไล ดีงาม</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" style="margin-bottom:6px;display:block">รถยนต์</label>
+                  <select class="form-select">
+                    <option>-- เลือกรถ --</option>
+                    <option>Toyota Camry 2024 (กก 1234) - ฿1,250,000</option>
+                    <option>Honda Civic 2023 (ขข 5678) - ฿850,000</option>
+                    <option>BMW 320i (คค 9012) - ฿2,100,000</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRANSACTION TYPE TABS -->
+          <div class="service-category-tabs">
+            <button class="cat-tab active" onclick="setCatTab(this)">🚗 ขายรถ</button>
+            <button class="cat-tab" onclick="setCatTab(this)">📋 จอง/มัดจำ</button>
+            <button class="cat-tab" onclick="setCatTab(this)">🔧 บริการ</button>
+            <button class="cat-tab" onclick="setCatTab(this)">📄 ค่าธรรมเนียม</button>
+            <button class="cat-tab" onclick="setCatTab(this)">🎁 อื่นๆ</button>
+          </div>
+
+          <!-- CAR SALE ITEMS -->
+          <div class="service-items">
+            <div class="service-item-card" onclick="addToBill('ราคารถยนต์ Toyota Camry 2024', 1250000)">
+              <div class="service-item-icon">🚗</div>
+              <div class="service-item-name">Toyota Camry 2024</div>
+              <div class="service-item-price">฿1,250,000</div>
+              <div class="service-item-duration">พร้อมขาย</div>
+            </div>
+            <div class="service-item-card" onclick="addToBill('ราคารถยนต์ Honda Civic 2023', 850000)">
+              <div class="service-item-icon">🚙</div>
+              <div class="service-item-name">Honda Civic 2023</div>
+              <div class="service-item-price">฿850,000</div>
+              <div class="service-item-duration">จองแล้ว</div>
+            </div>
+            <div class="service-item-card" onclick="addToBill('ราคารถยนต์ BMW 320i 2022', 2100000)">
+              <div class="service-item-icon">🏎️</div>
+              <div class="service-item-name">BMW 320i 2022</div>
+              <div class="service-item-price">฿2,100,000</div>
+              <div class="service-item-duration">พร้อมขาย</div>
+            </div>
+            <div class="service-item-card" onclick="addToBill('มัดจำจอง', 50000)">
+              <div class="service-item-icon">🔖</div>
+              <div class="service-item-name">เงินมัดจำจอง</div>
+              <div class="service-item-price">฿50,000</div>
+              <div class="service-item-duration">มาตรฐาน</div>
+            </div>
+            <div class="service-item-card" onclick="addToBill('ค่าโอนกรรมสิทธิ์', 5000)">
+              <div class="service-item-icon">📋</div>
+              <div class="service-item-name">ค่าโอนกรรมสิทธิ์</div>
+              <div class="service-item-price">฿5,000</div>
+              <div class="service-item-duration">บริการ</div>
+            </div>
+            <div class="service-item-card" onclick="addToBill('ค่าตรวจสภาพรถ', 2000)">
+              <div class="service-item-icon">🔍</div>
+              <div class="service-item-name">ตรวจสภาพรถ</div>
+              <div class="service-item-price">฿2,000</div>
+              <div class="service-item-duration">บริการ</div>
+            </div>
+            <div class="service-item-card" onclick="addToBill('ค่าล้างรถส่งมอบ', 1500)">
+              <div class="service-item-icon">🚿</div>
+              <div class="service-item-name">ล้างรถส่งมอบ</div>
+              <div class="service-item-price">฿1,500</div>
+              <div class="service-item-duration">บริการ</div>
+            </div>
+            <div class="service-item-card" onclick="addToBill('ค่าประกันภัยชั้น 1', 15000)">
+              <div class="service-item-icon">🛡️</div>
+              <div class="service-item-name">ประกันภัยชั้น 1</div>
+              <div class="service-item-price">฿15,000</div>
+              <div class="service-item-duration">ต่อปี</div>
+            </div>
+          </div>
+
+          <!-- CUSTOM ITEM -->
+          <div class="card">
+            <div class="card-header">
+              <i class="fas fa-plus card-icon"></i>
+              <h3>เพิ่มรายการพิเศษ</h3>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:end">
+                <div>
+                  <label class="form-label" style="margin-bottom:6px;display:block">ชื่อรายการ</label>
+                  <input type="text" class="form-control" id="customName" placeholder="ชื่อรายการ..."/>
+                </div>
+                <div>
+                  <label class="form-label" style="margin-bottom:6px;display:block">ราคา</label>
+                  <input type="number" class="form-control" id="customPrice" placeholder="0" style="width:120px"/>
+                </div>
+                <button class="btn-success" onclick="addCustomItem()"><i class="fas fa-plus"></i> เพิ่ม</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: BILLING PANEL -->
+        <div class="billing-panel">
+          <div class="billing-header">
+            <h3><i class="fas fa-receipt" style="color:var(--primary);margin-right:8px"></i>ใบเสร็จ / บิล</h3>
+            <div class="billing-customer" id="custDisplay">
+              <button class="cust-select-btn" onclick="openModal('selectCustModal')">
+                <i class="fas fa-user-plus"></i> เลือกลูกค้า
+              </button>
+            </div>
+          </div>
+
+          <div class="billing-items">
+            <div class="billing-item-list" id="billItems">
+              <div class="empty-state" style="padding:24px 0">
+                <i class="fas fa-receipt" style="font-size:32px"></i>
+                <p>ยังไม่มีรายการ</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="billing-total">
+            <div class="billing-subtotal">
+              <span>ราคาก่อนส่วนลด</span>
+              <span id="billSubtotal">฿0</span>
+            </div>
+            <div>
+              <label class="form-label" style="margin-bottom:4px;display:block;font-size:11px">ส่วนลด (฿)</label>
+              <input type="number" class="form-control" value="0" style="padding:7px;font-size:12px" oninput="applyDiscount(this.value)" placeholder="0"/>
+            </div>
+            <div class="billing-discount mt-8" style="margin-top:8px">
+              <span>ส่วนลด</span>
+              <span id="discountDisplay">-฿0</span>
+            </div>
+            <div class="billing-grand">
+              <span>ยอดรวมสุทธิ</span>
+              <span id="billGrand">฿0</span>
+            </div>
+          </div>
+
+          <div class="payment-methods">
+            <p>วิธีชำระเงิน</p>
+            <div class="pay-btns">
+              <button class="pay-btn active" onclick="setPayMethod(this)">
+                <i class="fas fa-money-bill-wave"></i> เงินสด
+              </button>
+              <button class="pay-btn" onclick="setPayMethod(this)">
+                <i class="fas fa-credit-card"></i> บัตรเครดิต
+              </button>
+              <button class="pay-btn" onclick="setPayMethod(this)">
+                <i class="fas fa-mobile-alt"></i> โอนเงิน
+              </button>
+              <button class="pay-btn" onclick="setPayMethod(this)">
+                <i class="fas fa-university"></i> ไฟแนนซ์
+              </button>
+            </div>
+            <button class="btn-pay-now" onclick="processPay()">
+              <i class="fas fa-check-circle"></i> ชำระเงิน
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT TRANSACTIONS -->
+      <div class="card mt-20">
+        <div class="card-header">
+          <i class="fas fa-history card-icon"></i>
+          <h3>รายการขายวันนี้</h3>
+          <span class="text-muted" style="font-size:12px">18 มีนาคม 2569</span>
+          <button class="card-action" onclick="location.href='reports.html'">ดูรายงาน <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>เวลา</th><th>ลูกค้า</th><th>รายการ</th><th>จำนวน</th><th>ชำระด้วย</th><th>พนักงาน</th><th>ใบเสร็จ</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="text-muted">10:30</td>
+                <td class="text-bold">สมชาย มีสุข</td>
+                <td>Toyota Camry 2024</td>
+                <td class="text-primary text-bold">฿1,250,000</td>
+                <td><span class="badge inprogress">ไฟแนนซ์</span></td>
+                <td>กมล</td>
+                <td><button class="icon-btn"><i class="fas fa-print"></i></button></td>
+              </tr>
+              <tr>
+                <td class="text-muted">09:15</td>
+                <td class="text-bold">มาลี วงษ์ทอง</td>
+                <td>มัดจำ Honda HR-V</td>
+                <td class="text-primary text-bold">฿50,000</td>
+                <td><span class="badge available">โอนเงิน</span></td>
+                <td>นิภา</td>
+                <td><button class="icon-btn"><i class="fas fa-print"></i></button></td>
+              </tr>
+              <tr>
+                <td class="text-muted">08:00</td>
+                <td class="text-bold">ประยงค์ ใจดี</td>
+                <td>งวดแรก Ford Ranger</td>
+                <td class="text-primary text-bold">฿200,000</td>
+                <td><span class="badge available">เงินสด</span></td>
+                <td>พิมล</td>
+                <td><button class="icon-btn"><i class="fas fa-print"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal-overlay" id="receiptModal">
+  <div class="modal" style="width:400px">
+    <div class="modal-header">
+      <h2><i class="fas fa-receipt" style="color:var(--success);margin-right:10px"></i>ชำระเงินสำเร็จ!</h2>
+      <button class="modal-close" onclick="closeModal('receiptModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" style="text-align:center">
+      <div style="width:80px;height:80px;background:rgba(46,204,113,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:36px;color:var(--success)">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3 style="font-size:20px;margin-bottom:8px">รับเงินสำเร็จ</h3>
+      <p class="text-muted" style="font-size:13px;margin-bottom:20px">บิล #INV-20260318-001</p>
+      <div style="background:var(--bg-input);border-radius:8px;padding:16px;text-align:left;margin-bottom:20px">
+        <div class="billing-subtotal"><span>ลูกค้า</span><span class="text-bold">สมชาย มีสุข</span></div>
+        <div class="billing-subtotal"><span>วันที่</span><span>18/03/2569</span></div>
+        <div class="billing-subtotal"><span>วิธีชำระ</span><span>เงินสด</span></div>
+        <div style="border-top:1px solid var(--border);margin:10px 0"></div>
+        <div class="billing-grand"><span>ยอดรวม</span><span>฿1,250,000</span></div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:center">
+      <button class="btn-outline" onclick="closeModal('receiptModal')"><i class="fas fa-times"></i> ปิด</button>
+      <button class="topbar-btn primary" onclick="showToast('พิมพ์ใบเสร็จสำเร็จ!')"><i class="fas fa-print"></i> พิมพ์ใบเสร็จ</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+function selectCustomer(name) {
+  const d = document.getElementById('custDisplay');
+  if (name) {
+    d.innerHTML = `<div class="selected-customer">
+      <div class="customer-avatar" style="width:30px;height:30px;background:var(--primary);font-size:12px">${name[0]}</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:500">${name}</div></div>
+      <button style="background:none;border:none;color:var(--text-muted);cursor:pointer" onclick="clearCustomer()"><i class="fas fa-times"></i></button>
+    </div>`;
+  }
+}
+function clearCustomer() {
+  document.getElementById('custDisplay').innerHTML = `<button class="cust-select-btn" onclick="openModal('selectCustModal')"><i class="fas fa-user-plus"></i> เลือกลูกค้า</button>`;
+}
+function addCustomItem() {
+  const name = document.getElementById('customName').value;
+  const price = parseFloat(document.getElementById('customPrice').value) || 0;
+  if (!name) { showToast('กรุณาระบุชื่อรายการ','error'); return; }
+  addToBill(name, price);
+  document.getElementById('customName').value = '';
+  document.getElementById('customPrice').value = '';
+}
+function applyDiscount(val) {
+  posDiscount = parseFloat(val) || 0;
+  document.getElementById('discountDisplay').textContent = '-฿' + posDiscount.toLocaleString();
+  renderBill();
+}
+</script>
+</body>
+</html>

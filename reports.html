@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>รายงาน - Sakonwatt SKT Autocar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box"><i class="fas fa-car"></i></div>
+      <div class="logo-text"><h2>Sakonwatt SKT Autocar</h2><p>ระบบจัดการร้านขายรถ</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">หลัก</div>
+        <a class="nav-item" href="dashboard.html"><i class="fas fa-th-large"></i> แดชบอร์ด</a>
+        <a class="nav-item" href="cars.html"><i class="fas fa-car"></i> รถยนต์</a>
+        <a class="nav-item" href="customers.html"><i class="fas fa-users"></i> ลูกค้า</a>
+        <a class="nav-item" href="queue.html"><i class="fas fa-tasks"></i> คิว / งาน <span class="nav-badge">5</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">การขาย</div>
+        <a class="nav-item" href="pos.html"><i class="fas fa-cash-register"></i> จุดขาย (POS)</a>
+        <a class="nav-item" href="appointments.html"><i class="fas fa-calendar-check"></i> นัดหมาย</a>
+        <a class="nav-item" href="services.html"><i class="fas fa-cogs"></i> บริการ & ราคา</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">รายงาน</div>
+        <a class="nav-item active" href="reports.html"><i class="fas fa-chart-bar"></i> รายงาน</a>
+        <a class="nav-item" href="#"><i class="fas fa-map-marker-alt"></i> สาขา</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-detail"><div class="name">Admin</div><div class="role">ผู้ดูแลระบบ</div></div>
+        <button class="logout-btn" onclick="location.href='index.html'"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title"><h1>รายงาน</h1><p>สรุปรายได้และวิเคราะห์ธุรกิจ</p></div>
+      <div class="topbar-actions">
+        <button class="topbar-btn"><i class="fas fa-calendar-alt"></i> มีนาคม 2569</button>
+        <button class="topbar-btn"><i class="fas fa-file-excel"></i> ส่งออก Excel</button>
+        <button class="topbar-btn primary"><i class="fas fa-print"></i> พิมพ์รายงาน</button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- REPORT TABS -->
+      <div class="report-tabs">
+        <button class="report-tab active" onclick="setReportTab(this)">ภาพรวม</button>
+        <button class="report-tab" onclick="setReportTab(this)">รายได้</button>
+        <button class="report-tab" onclick="setReportTab(this)">สินค้าขายดี</button>
+        <button class="report-tab" onclick="setReportTab(this)">ลูกค้า</button>
+        <button class="report-tab" onclick="setReportTab(this)">พนักงาน</button>
+      </div>
+
+      <!-- PERIOD SELECTOR -->
+      <div class="report-period">
+        <button class="period-btn" onclick="setPeriodTab(this)">วันนี้</button>
+        <button class="period-btn" onclick="setPeriodTab(this)">สัปดาห์นี้</button>
+        <button class="period-btn active" onclick="setPeriodTab(this)">เดือนนี้</button>
+        <button class="period-btn" onclick="setPeriodTab(this)">ไตรมาส</button>
+        <button class="period-btn" onclick="setPeriodTab(this)">ปีนี้</button>
+        <button class="period-btn" onclick="setPeriodTab(this)">กำหนดเอง</button>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="stat-cards" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-baht-sign"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">รายได้รวมเดือนนี้</div>
+            <div class="stat-value" style="font-size:22px">฿14.8M</div>
+            <div class="stat-sub stat-trend up"><i class="fas fa-arrow-up"></i> +18% จากเดือนที่แล้ว</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-car"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">รถขายได้</div>
+            <div class="stat-value">12 คัน</div>
+            <div class="stat-sub stat-trend up"><i class="fas fa-arrow-up"></i> +3 จากเดือนที่แล้ว</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-chart-line"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">ราคาขายเฉลี่ย</div>
+            <div class="stat-value" style="font-size:20px">฿1.23M</div>
+            <div class="stat-sub stat-trend up"><i class="fas fa-arrow-up"></i> +5% MoM</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon gold"><i class="fas fa-percentage"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">Conversion Rate</div>
+            <div class="stat-value">34%</div>
+            <div class="stat-sub stat-trend down"><i class="fas fa-arrow-down"></i> -2% จากเดือนที่แล้ว</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="grid-2">
+        <div class="report-card">
+          <h3><i class="fas fa-chart-bar" style="color:var(--primary)"></i> รายได้รายวัน (มี.ค. 2569)</h3>
+          <div class="chart-container" id="dailyChart"></div>
+        </div>
+        <div class="report-card">
+          <h3><i class="fas fa-chart-pie" style="color:var(--primary)"></i> ยอดขายตามยี่ห้อรถ</h3>
+          <div class="donut-wrap" style="margin-top:16px">
+            <svg id="brandDonut" width="120" height="120" viewBox="0 0 120 120"></svg>
+            <div class="donut-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:#FF6B00"></span><span style="color:#aaa">Toyota</span><strong style="margin-left:16px">4 คัน</strong></div>
+              <div class="legend-item"><span class="legend-dot" style="background:#3498db"></span><span style="color:#aaa">Honda</span><strong style="margin-left:16px">3 คัน</strong></div>
+              <div class="legend-item"><span class="legend-dot" style="background:#f39c12"></span><span style="color:#aaa">BMW</span><strong style="margin-left:16px">2 คัน</strong></div>
+              <div class="legend-item"><span class="legend-dot" style="background:#2ecc71"></span><span style="color:#aaa">Mazda</span><strong style="margin-left:16px">2 คัน</strong></div>
+              <div class="legend-item"><span class="legend-dot" style="background:#9b59b6"></span><span style="color:#aaa">อื่นๆ</span><strong style="margin-left:16px">1 คัน</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MONTHLY COMPARISON -->
+      <div class="report-card mb-20">
+        <h3><i class="fas fa-chart-line" style="color:var(--primary)"></i> เปรียบเทียบรายได้รายเดือน (ปี 2569)</h3>
+        <div class="chart-container" id="monthlyChart" style="height:200px"></div>
+      </div>
+
+      <!-- BRANCH PERFORMANCE -->
+      <div class="grid-2">
+        <div class="report-card">
+          <h3><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> ประสิทธิภาพแต่ละสาขา</h3>
+          <div class="table-wrap" style="margin-top:12px">
+            <table>
+              <thead><tr><th>สาขา</th><th>รถขาย</th><th>รายได้</th><th>เป้าหมาย</th><th>%</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge available">บางนา</span></td>
+                  <td>6</td>
+                  <td class="text-primary text-bold">฿7.2M</td>
+                  <td class="text-muted">฿8M</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;background:var(--border);border-radius:4px;height:6px">
+                        <div style="background:var(--success);width:90%;height:100%;border-radius:4px"></div>
+                      </div>
+                      <span style="font-size:11px;color:var(--success)">90%</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge inprogress">ชิดลม</span></td>
+                  <td>4</td>
+                  <td class="text-primary text-bold">฿4.8M</td>
+                  <td class="text-muted">฿6M</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;background:var(--border);border-radius:4px;height:6px">
+                        <div style="background:var(--warning);width:80%;height:100%;border-radius:4px"></div>
+                      </div>
+                      <span style="font-size:11px;color:var(--warning)">80%</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge warning">ลาดกระบัง</span></td>
+                  <td>2</td>
+                  <td class="text-primary text-bold">฿2.8M</td>
+                  <td class="text-muted">฿5M</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;background:var(--border);border-radius:4px;height:6px">
+                        <div style="background:var(--danger);width:56%;height:100%;border-radius:4px"></div>
+                      </div>
+                      <span style="font-size:11px;color:var(--danger)">56%</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="report-card">
+          <h3><i class="fas fa-trophy" style="color:var(--primary)"></i> พนักงานขายยอดเยี่ยม</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,107,0,0.08);border-radius:8px;border:1px solid rgba(255,107,0,0.2)">
+              <div style="width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#000">1</div>
+              <div class="customer-avatar" style="background:var(--primary)">ก</div>
+              <div style="flex:1"><div class="text-bold">กมล สุขใจ</div><div class="text-muted" style="font-size:11px">5 คัน · ฿6.2M</div></div>
+              <div class="text-primary text-bold">฿6.2M</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-input);border-radius:8px">
+              <div style="width:36px;height:36px;background:#9b9b9b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#000">2</div>
+              <div class="customer-avatar" style="background:#2ecc71">พ</div>
+              <div style="flex:1"><div class="text-bold">พิมล ดีงาม</div><div class="text-muted" style="font-size:11px">4 คัน · ฿4.8M</div></div>
+              <div class="text-primary text-bold">฿4.8M</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-input);border-radius:8px">
+              <div style="width:36px;height:36px;background:#cd7f32;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#000">3</div>
+              <div class="customer-avatar" style="background:#9b59b6">น</div>
+              <div style="flex:1"><div class="text-bold">นิภา มีสุข</div><div class="text-muted" style="font-size:11px">3 คัน · ฿3.8M</div></div>
+              <div class="text-primary text-bold">฿3.8M</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSACTION TABLE -->
+      <div class="card mt-20">
+        <div class="card-header">
+          <i class="fas fa-table card-icon"></i>
+          <h3>รายการขายทั้งหมดเดือนนี้</h3>
+          <button class="topbar-btn" style="margin-left:auto"><i class="fas fa-file-excel"></i> Export</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>วันที่</th><th>บิล #</th><th>ลูกค้า</th><th>รถยนต์</th><th>สาขา</th><th>พนักงาน</th><th>ยอด</th><th>วิธีชำระ</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-muted">18/03/69</td>
+                <td><span style="font-size:11px;color:var(--primary)">INV-001</span></td>
+                <td class="text-bold">สมชาย มีสุข</td>
+                <td>Toyota Camry 2024</td>
+                <td>บางนา</td>
+                <td>กมล</td>
+                <td class="text-primary text-bold">฿1,250,000</td>
+                <td><span class="badge inprogress">ไฟแนนซ์</span></td>
+              </tr>
+              <tr>
+                <td class="text-muted">17/03/69</td>
+                <td><span style="font-size:11px;color:var(--primary)">INV-002</span></td>
+                <td class="text-bold">สุรชัย เพชรงาม</td>
+                <td>Mazda CX-5 2023</td>
+                <td>ชิดลม</td>
+                <td>พิมล</td>
+                <td class="text-primary text-bold">฿1,450,000</td>
+                <td><span class="badge available">เงินสด</span></td>
+              </tr>
+              <tr>
+                <td class="text-muted">15/03/69</td>
+                <td><span style="font-size:11px;color:var(--primary)">INV-003</span></td>
+                <td class="text-bold">ประยงค์ ใจดี</td>
+                <td>BMW 5-Series 2023</td>
+                <td>บางนา</td>
+                <td>กมล</td>
+                <td class="text-primary text-bold">฿2,800,000</td>
+                <td><span class="badge inprogress">ไฟแนนซ์</span></td>
+              </tr>
+              <tr>
+                <td class="text-muted">12/03/69</td>
+                <td><span style="font-size:11px;color:var(--primary)">INV-004</span></td>
+                <td class="text-bold">รัชนี แสนดี</td>
+                <td>Honda Civic 2023</td>
+                <td>ลาดกระบัง</td>
+                <td>นิภา</td>
+                <td class="text-primary text-bold">฿850,000</td>
+                <td><span class="badge available">โอนเงิน</span></td>
+              </tr>
+              <tr>
+                <td class="text-muted">10/03/69</td>
+                <td><span style="font-size:11px;color:var(--primary)">INV-005</span></td>
+                <td class="text-bold">กนกวรรณ สุขสบาย</td>
+                <td>Ford Ranger 2024</td>
+                <td>ชิดลม</td>
+                <td>ธนา</td>
+                <td class="text-primary text-bold">฿980,000</td>
+                <td><span class="badge available">เงินสด</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  renderBarChart('dailyChart',
+    [480000, 320000, 1250000, 650000, 890000, 420000, 980000,
+     560000, 1450000, 320000, 780000, 640000, 920000, 480000,
+     1100000, 750000, 580000, 1250000],
+    ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18']
+  );
+  renderBarChart('monthlyChart',
+    [8200000, 9500000, 7800000, 11200000, 9800000, 12400000,
+     10500000, 13200000, 11800000, 14200000, 12600000, 14800000],
+    ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.']
+  );
+  renderDonutChart('brandDonut', [
+    { value: 4, color: '#FF6B00' },
+    { value: 3, color: '#3498db' },
+    { value: 2, color: '#f39c12' },
+    { value: 2, color: '#2ecc71' },
+    { value: 1, color: '#9b59b6' },
+  ]);
+</script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>คิว/งาน - Sakonwatt SKT Autocar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box"><i class="fas fa-car"></i></div>
+      <div class="logo-text"><h2>Sakonwatt SKT Autocar</h2><p>ระบบจัดการร้านขายรถ</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">หลัก</div>
+        <a class="nav-item" href="dashboard.html"><i class="fas fa-th-large"></i> แดชบอร์ด</a>
+        <a class="nav-item" href="cars.html"><i class="fas fa-car"></i> รถยนต์</a>
+        <a class="nav-item" href="customers.html"><i class="fas fa-users"></i> ลูกค้า</a>
+        <a class="nav-item active" href="queue.html"><i class="fas fa-tasks"></i> คิว / งาน <span class="nav-badge">5</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">การขาย</div>
+        <a class="nav-item" href="pos.html"><i class="fas fa-cash-register"></i> จุดขาย (POS)</a>
+        <a class="nav-item" href="appointments.html"><i class="fas fa-calendar-check"></i> นัดหมาย</a>
+        <a class="nav-item" href="services.html"><i class="fas fa-cogs"></i> บริการ & ราคา</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">รายงาน</div>
+        <a class="nav-item" href="reports.html"><i class="fas fa-chart-bar"></i> รายงาน</a>
+        <a class="nav-item" href="#"><i class="fas fa-map-marker-alt"></i> สาขา</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-detail"><div class="name">Admin</div><div class="role">ผู้ดูแลระบบ</div></div>
+        <button class="logout-btn" onclick="location.href='index.html'"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title"><h1>คิว / งาน</h1><p>จัดการงานและติดตามสถานะ</p></div>
+      <div class="topbar-actions">
+        <button class="topbar-btn"><i class="fas fa-filter"></i> กรอง</button>
+        <div class="topbar-icon-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></div>
+        <button class="topbar-btn primary" onclick="openModal('addJobModal')">
+          <i class="fas fa-plus"></i> เพิ่มงานใหม่
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- STATS -->
+      <div class="stat-cards" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-hourglass-half"></i></div>
+          <div class="stat-body"><div class="stat-label">รอดำเนินการ</div><div class="stat-value">5</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-spinner"></i></div>
+          <div class="stat-body"><div class="stat-label">กำลังดำเนินการ</div><div class="stat-value">3</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-body"><div class="stat-label">เสร็จแล้ววันนี้</div><div class="stat-value">8</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon gold"><i class="fas fa-calendar-day"></i></div>
+          <div class="stat-body"><div class="stat-label">นัดวันนี้</div><div class="stat-value">4</div></div>
+        </div>
+      </div>
+
+      <!-- KANBAN BOARD -->
+      <div class="kanban-board">
+
+        <!-- WAITING COLUMN -->
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <span class="col-dot waiting"></span>
+            <h3>รอดำเนินการ</h3>
+            <span class="kanban-count">5</span>
+          </div>
+          <div class="kanban-body">
+            <!-- Card 1 -->
+            <div class="kanban-card">
+              <div class="kanban-card-header">
+                <div class="kanban-car-info">
+                  <h4>Toyota Camry 2024</h4>
+                  <p>ลูกค้า: สมชาย มีสุข · ทะเบียน กก 1234</p>
+                </div>
+                <span class="priority-dot high" title="ด่วนมาก"></span>
+              </div>
+              <div class="kanban-card-services">
+                <span class="service-tag">ตรวจสภาพ</span>
+                <span class="service-tag">ล้างรถ</span>
+              </div>
+              <div class="kanban-card-footer">
+                <div class="staff-assign">
+                  <div class="staff-avatar" style="background:#FF6B00">ส</div>
+                  <span>ยังไม่ได้มอบหมาย</span>
+                </div>
+                <div class="flex gap-8">
+                  <span style="font-size:10px;color:var(--text-muted)">10:00 น.</span>
+                  <button class="icon-btn" style="width:26px;height:26px" onclick="openModal('assignModal')"><i class="fas fa-user-plus"></i></button>
+                </div>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="kanban-card">
+              <div class="kanban-card-header">
+                <div class="kanban-car-info">
+                  <h4>Honda Civic 2023</h4>
+                  <p>ลูกค้า: มาลี วงษ์ทอง · ทะเบียน ขข 5678</p>
+                </div>
+                <span class="priority-dot medium" title="ปกติ"></span>
+              </div>
+              <div class="kanban-card-services">
+                <span class="service-tag">ทดลองขับ</span>
+                <span class="service-tag">ประเมินราคา</span>
+              </div>
+              <div class="kanban-card-footer">
+                <div class="staff-assign">
+                  <div class="staff-avatar" style="background:#3498db">ก</div>
+                  <span>กมล พนักงาน</span>
+                </div>
+                <span style="font-size:10px;color:var(--text-muted)">11:30 น.</span>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="kanban-card">
+              <div class="kanban-card-header">
+                <div class="kanban-car-info">
+                  <h4>BMW 320i 2022</h4>
+                  <p>ลูกค้า: วิไล ดีงาม · ทะเบียน คค 9012</p>
+                </div>
+                <span class="priority-dot low" title="ปกติ"></span>
+              </div>
+              <div class="kanban-card-services">
+                <span class="service-tag">โอนกรรมสิทธิ์</span>
+              </div>
+              <div class="kanban-card-footer">
+                <div class="staff-assign">
+                  <div class="staff-avatar" style="background:#2ecc71">พ</div>
+                  <span>พิมล พนักงาน</span>
+                </div>
+                <span style="font-size:10px;color:var(--text-muted)">13:00 น.</span>
+              </div>
+            </div>
+            <!-- ADD CARD -->
+            <button style="width:100%;padding:10px;background:transparent;border:1px dashed var(--border);border-radius:8px;color:var(--text-muted);cursor:pointer;font-family:Prompt;font-size:12px;transition:all 0.2s" onclick="openModal('addJobModal')" onmouseover="this.style.borderColor='var(--primary)';this.style.color='var(--primary)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">
+              <i class="fas fa-plus"></i> เพิ่มงาน
+            </button>
+          </div>
+        </div>
+
+        <!-- IN PROGRESS COLUMN -->
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <span class="col-dot inprogress"></span>
+            <h3>กำลังดำเนินการ</h3>
+            <span class="kanban-count">3</span>
+          </div>
+          <div class="kanban-body">
+            <div class="kanban-card" style="border-color:var(--info)">
+              <div class="kanban-card-header">
+                <div class="kanban-car-info">
+                  <h4>Ford Ranger 2024</h4>
+                  <p>ลูกค้า: ประยงค์ ใจดี · ทะเบียน งง 3456</p>
+                </div>
+                <span class="priority-dot high"></span>
+              </div>
+              <div class="kanban-card-services">
+                <span class="service-tag">ทำสัญญาซื้อขาย</span>
+                <span class="service-tag">ยื่นไฟแนนซ์</span>
+              </div>
+              <div style="background:var(--bg-input);border-radius:6px;padding:8px;margin-bottom:10px">
+                <div class="flex-between" style="margin-bottom:4px">
+                  <span style="font-size:10px;color:var(--text-muted)">ความคืบหน้า</span>
+                  <span style="font-size:10px;color:var(--info)">65%</span>
+                </div>
+                <div style="background:var(--border);border-radius:4px;height:4px">
+                  <div style="background:var(--info);width:65%;height:100%;border-radius:4px"></div>
+                </div>
+              </div>
+              <div class="kanban-card-footer">
+                <div class="staff-assign">
+                  <div class="staff-avatar" style="background:#9b59b6">น</div>
+                  <span>นิภา พนักงาน</span>
+                </div>
+                <span style="font-size:10px;color:var(--info)">เริ่ม 09:00 น.</span>
+              </div>
+            </div>
+
+            <div class="kanban-card" style="border-color:var(--info)">
+              <div class="kanban-card-header">
+                <div class="kanban-car-info">
+                  <h4>Mercedes C300 2023</h4>
+                  <p>ลูกค้า: กนกวรรณ สุขสบาย</p>
+                </div>
+                <span class="priority-dot medium"></span>
+              </div>
+              <div class="kanban-card-services">
+                <span class="service-tag">นัดทดลองขับ</span>
+              </div>
+              <div class="kanban-card-footer">
+                <div class="staff-assign">
+                  <div class="staff-avatar" style="background:#e67e22">ท</div>
+                  <span>ธนา พนักงาน</span>
+                </div>
+                <span style="font-size:10px;color:var(--info)">เริ่ม 10:30 น.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DONE COLUMN -->
+        <div class="kanban-col">
+          <div class="kanban-col-header">
+            <span class="col-dot done"></span>
+            <h3>เสร็จแล้ว</h3>
+            <span class="kanban-count">8</span>
+          </div>
+          <div class="kanban-body">
+            <div class="kanban-card" style="opacity:0.7">
+              <div class="kanban-card-header">
+                <div class="kanban-car-info">
+                  <h4>Mazda CX-5 2023</h4>
+                  <p>ลูกค้า: สุรชัย เพชรงาม</p>
+                </div>
+                <i class="fas fa-check-circle" style="color:var(--success)"></i>
+              </div>
+              <div class="kanban-card-services">
+                <span class="service-tag" style="background:rgba(46,204,113,0.1);color:var(--success)">ขายสำเร็จ ฿1,450,000</span>
+              </div>
+              <div class="kanban-card-footer">
+                <div class="staff-assign">
+                  <div class="staff-avatar" style="background:#2ecc71">พ</div>
+                  <span>พิมล พนักงาน</span>
+                </div>
+                <span style="font-size:10px;color:var(--success)">เสร็จ 09:45 น.</span>
+              </div>
+            </div>
+
+            <div class="kanban-card" style="opacity:0.7">
+              <div class="kanban-card-header">
+                <div class="kanban-car-info">
+                  <h4>Toyota Yaris 2022</h4>
+                  <p>ลูกค้า: รัชนี แสนดี</p>
+                </div>
+                <i class="fas fa-check-circle" style="color:var(--success)"></i>
+              </div>
+              <div class="kanban-card-services">
+                <span class="service-tag" style="background:rgba(46,204,113,0.1);color:var(--success)">นัดทดลองขับ ✓</span>
+              </div>
+              <div class="kanban-card-footer">
+                <div class="staff-assign">
+                  <div class="staff-avatar" style="background:#3498db">ก</div>
+                  <span>กมล พนักงาน</span>
+                </div>
+                <span style="font-size:10px;color:var(--success)">เสร็จ 08:30 น.</span>
+              </div>
+            </div>
+
+            <div class="kanban-card" style="opacity:0.7">
+              <div class="kanban-card-header">
+                <div class="kanban-car-info">
+                  <h4>Honda HR-V 2024</h4>
+                  <p>ลูกค้า: สมศรี ดวงดี</p>
+                </div>
+                <i class="fas fa-check-circle" style="color:var(--success)"></i>
+              </div>
+              <div class="kanban-card-services">
+                <span class="service-tag" style="background:rgba(46,204,113,0.1);color:var(--success)">โอนกรรมสิทธิ์ ✓</span>
+              </div>
+              <div class="kanban-card-footer">
+                <div class="staff-assign">
+                  <div class="staff-avatar" style="background:#9b59b6">น</div>
+                  <span>นิภา พนักงาน</span>
+                </div>
+                <span style="font-size:10px;color:var(--success)">เสร็จ 07:55 น.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIST VIEW TABLE -->
+      <div class="card mt-20">
+        <div class="card-header">
+          <i class="fas fa-list card-icon"></i>
+          <h3>รายการงานทั้งหมดวันนี้</h3>
+          <button class="card-action">ดูทั้งหมด <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>ลูกค้า</th><th>รถยนต์</th><th>งาน</th><th>พนักงาน</th><th>เวลา</th><th>สถานะ</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-muted">#001</td>
+                <td class="text-bold">สมชาย มีสุข</td>
+                <td>Toyota Camry 2024</td>
+                <td>ตรวจสภาพ + ล้างรถ</td>
+                <td class="text-muted">— ยังไม่ได้มอบหมาย</td>
+                <td class="text-muted">10:00</td>
+                <td><span class="badge waiting">รอดำเนินการ</span></td>
+                <td><button class="icon-btn" onclick="openModal('assignModal')"><i class="fas fa-user-plus"></i></button></td>
+              </tr>
+              <tr>
+                <td class="text-muted">#002</td>
+                <td class="text-bold">ประยงค์ ใจดี</td>
+                <td>Ford Ranger 2024</td>
+                <td>ทำสัญญา + ไฟแนนซ์</td>
+                <td>นิภา พนักงาน</td>
+                <td class="text-muted">09:00</td>
+                <td><span class="badge inprogress">กำลังดำเนินการ</span></td>
+                <td><button class="icon-btn"><i class="fas fa-check"></i></button></td>
+              </tr>
+              <tr>
+                <td class="text-muted">#003</td>
+                <td class="text-bold">สุรชัย เพชรงาม</td>
+                <td>Mazda CX-5 2023</td>
+                <td>ขายสำเร็จ</td>
+                <td>พิมล พนักงาน</td>
+                <td class="text-muted">09:45</td>
+                <td><span class="badge done">เสร็จแล้ว</span></td>
+                <td><button class="icon-btn"><i class="fas fa-receipt"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ADD JOB MODAL -->
+<div class="modal-overlay" id="addJobModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-plus-circle" style="color:var(--primary);margin-right:10px"></i>เพิ่มงานใหม่</h2>
+      <button class="modal-close" onclick="closeModal('addJobModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group-modal">
+        <label>ลูกค้า *</label>
+        <select class="form-select">
+          <option>-- เลือกลูกค้า --</option>
+          <option>สมชาย มีสุข</option>
+          <option>มาลี วงษ์ทอง</option>
+          <option>วิไล ดีงาม</option>
+        </select>
+      </div>
+      <div class="form-group-modal">
+        <label>รถยนต์</label>
+        <select class="form-select">
+          <option>-- เลือกรถยนต์ --</option>
+          <option>Toyota Camry 2024 (กก 1234)</option>
+          <option>Honda Civic 2023 (ขข 5678)</option>
+        </select>
+      </div>
+      <div class="form-group-modal">
+        <label>ประเภทงาน</label>
+        <select class="form-select">
+          <option>ทดลองขับ</option>
+          <option>ตรวจสภาพ</option>
+          <option>ทำสัญญาซื้อขาย</option>
+          <option>โอนกรรมสิทธิ์</option>
+          <option>ยื่นไฟแนนซ์</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group-modal">
+          <label>วันที่นัด</label>
+          <input type="date" class="form-control"/>
+        </div>
+        <div class="form-group-modal">
+          <label>เวลา</label>
+          <input type="time" class="form-control"/>
+        </div>
+      </div>
+      <div class="form-group-modal">
+        <label>มอบหมายให้</label>
+        <select class="form-select">
+          <option>-- ยังไม่ได้มอบหมาย --</option>
+          <option>กมล พนักงาน</option>
+          <option>พิมล พนักงาน</option>
+          <option>นิภา พนักงาน</option>
+          <option>ธนา พนักงาน</option>
+        </select>
+      </div>
+      <div class="form-group-modal">
+        <label>ความสำคัญ</label>
+        <select class="form-select">
+          <option>ปกติ</option>
+          <option>ด่วน</option>
+          <option>ด่วนมาก</option>
+        </select>
+      </div>
+      <div class="form-group-modal"><label>หมายเหตุ</label><textarea class="form-control" placeholder="หมายเหตุ..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('addJobModal')">ยกเลิก</button>
+      <button class="topbar-btn primary" onclick="showToast('เพิ่มงานสำเร็จ!');closeModal('addJobModal')"><i class="fas fa-save"></i> บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSIGN MODAL -->
+<div class="modal-overlay" id="assignModal">
+  <div class="modal" style="width:400px">
+    <div class="modal-header">
+      <h2><i class="fas fa-user-plus" style="color:var(--primary);margin-right:10px"></i>มอบหมายพนักงาน</h2>
+      <button class="modal-close" onclick="closeModal('assignModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p class="text-muted" style="margin-bottom:16px;font-size:13px">งาน: ตรวจสภาพ + ล้างรถ · Toyota Camry 2024</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="padding:12px;background:var(--bg-input);border-radius:8px;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:12px" onclick="this.style.borderColor='var(--primary)'">
+          <div class="staff-avatar" style="background:#FF6B00;width:36px;height:36px;font-size:14px">ก</div>
+          <div><div class="text-bold" style="font-size:13px">กมล สุขใจ</div><div class="text-muted" style="font-size:11px">ว่าง · 2 งาน</div></div>
+          <span class="badge available" style="margin-left:auto">ว่าง</span>
+        </div>
+        <div style="padding:12px;background:var(--bg-input);border-radius:8px;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:12px">
+          <div class="staff-avatar" style="background:#9b59b6;width:36px;height:36px;font-size:14px">น</div>
+          <div><div class="text-bold" style="font-size:13px">นิภา มีสุข</div><div class="text-muted" style="font-size:11px">มีงาน 1 งาน</div></div>
+          <span class="badge inprogress" style="margin-left:auto">ไม่ว่าง</span>
+        </div>
+        <div style="padding:12px;background:var(--bg-input);border-radius:8px;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:12px">
+          <div class="staff-avatar" style="background:#2ecc71;width:36px;height:36px;font-size:14px">พ</div>
+          <div><div class="text-bold" style="font-size:13px">พิมล ดีงาม</div><div class="text-muted" style="font-size:11px">ว่าง · 0 งาน</div></div>
+          <span class="badge available" style="margin-left:auto">ว่าง</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('assignModal')">ยกเลิก</button>
+      <button class="topbar-btn primary" onclick="showToast('มอบหมายงานสำเร็จ!');closeModal('assignModal')"><i class="fas fa-check"></i> ยืนยัน</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

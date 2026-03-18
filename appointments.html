@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>นัดหมาย - Sakonwatt SKT Autocar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box"><i class="fas fa-car"></i></div>
+      <div class="logo-text"><h2>Sakonwatt SKT Autocar</h2><p>ระบบจัดการร้านขายรถ</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">หลัก</div>
+        <a class="nav-item" href="dashboard.html"><i class="fas fa-th-large"></i> แดชบอร์ด</a>
+        <a class="nav-item" href="cars.html"><i class="fas fa-car"></i> รถยนต์</a>
+        <a class="nav-item" href="customers.html"><i class="fas fa-users"></i> ลูกค้า</a>
+        <a class="nav-item" href="queue.html"><i class="fas fa-tasks"></i> คิว / งาน <span class="nav-badge">5</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">การขาย</div>
+        <a class="nav-item" href="pos.html"><i class="fas fa-cash-register"></i> จุดขาย (POS)</a>
+        <a class="nav-item active" href="appointments.html"><i class="fas fa-calendar-check"></i> นัดหมาย</a>
+        <a class="nav-item" href="services.html"><i class="fas fa-cogs"></i> บริการ & ราคา</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">รายงาน</div>
+        <a class="nav-item" href="reports.html"><i class="fas fa-chart-bar"></i> รายงาน</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-detail"><div class="name">Admin</div><div class="role">ผู้ดูแลระบบ</div></div>
+        <button class="logout-btn" onclick="location.href='index.html'"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title"><h1>นัดหมาย</h1><p>จัดการนัดหมาย ทดลองขับ และการประชุม</p></div>
+      <div class="topbar-actions">
+        <button class="topbar-btn"><i class="fas fa-chevron-left"></i></button>
+        <button class="topbar-btn">มีนาคม 2569</button>
+        <button class="topbar-btn"><i class="fas fa-chevron-right"></i></button>
+        <button class="topbar-btn primary" onclick="openModal('addApptModal')">
+          <i class="fas fa-plus"></i> นัดหมายใหม่
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- STATS -->
+      <div class="stat-cards" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-calendar-day"></i></div>
+          <div class="stat-body"><div class="stat-label">นัดวันนี้</div><div class="stat-value">4</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-calendar-week"></i></div>
+          <div class="stat-body"><div class="stat-label">นัดสัปดาห์นี้</div><div class="stat-value">18</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-car"></i></div>
+          <div class="stat-body"><div class="stat-label">ทดลองขับวันนี้</div><div class="stat-value">2</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon gold"><i class="fas fa-star"></i></div>
+          <div class="stat-body"><div class="stat-label">ปิดการขาย</div><div class="stat-value">1</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- CALENDAR VIEW -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-calendar card-icon"></i>
+            <h3>มีนาคม 2569</h3>
+            <div class="flex gap-8">
+              <button class="icon-btn"><i class="fas fa-chevron-left"></i></button>
+              <button class="icon-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Mini Calendar -->
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center">
+              <div style="padding:8px;font-size:11px;color:var(--text-muted);font-weight:600">อา</div>
+              <div style="padding:8px;font-size:11px;color:var(--text-muted);font-weight:600">จ</div>
+              <div style="padding:8px;font-size:11px;color:var(--text-muted);font-weight:600">อ</div>
+              <div style="padding:8px;font-size:11px;color:var(--text-muted);font-weight:600">พ</div>
+              <div style="padding:8px;font-size:11px;color:var(--text-muted);font-weight:600">พฤ</div>
+              <div style="padding:8px;font-size:11px;color:var(--text-muted);font-weight:600">ศ</div>
+              <div style="padding:8px;font-size:11px;color:var(--text-muted);font-weight:600">ส</div>
+              <!-- Days -->
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)"></div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)"></div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)"></div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)"></div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)"></div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">1</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">2</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">3</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">4</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">5</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">6</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">7</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">8</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">9</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">10</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">11</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">12</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">13</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">14</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">15</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">16</div>
+              <div style="padding:8px;font-size:13px;color:var(--text-muted)">17</div>
+              <div style="padding:8px;font-size:13px;background:var(--primary);border-radius:50%;color:#fff;font-weight:600">18</div>
+              <div style="padding:8px;font-size:13px">19</div>
+              <div style="padding:8px;font-size:13px">20</div>
+              <div style="padding:8px;font-size:13px;position:relative">21<span style="position:absolute;top:4px;right:4px;width:5px;height:5px;background:var(--primary);border-radius:50%"></span></div>
+              <div style="padding:8px;font-size:13px">22</div>
+              <div style="padding:8px;font-size:13px;position:relative">23<span style="position:absolute;top:4px;right:4px;width:5px;height:5px;background:var(--warning);border-radius:50%"></span></div>
+              <div style="padding:8px;font-size:13px">24</div>
+              <div style="padding:8px;font-size:13px">25</div>
+              <div style="padding:8px;font-size:13px;position:relative">26<span style="position:absolute;top:4px;right:4px;width:5px;height:5px;background:var(--success);border-radius:50%"></span></div>
+              <div style="padding:8px;font-size:13px">27</div>
+              <div style="padding:8px;font-size:13px">28</div>
+              <div style="padding:8px;font-size:13px">29</div>
+              <div style="padding:8px;font-size:13px">30</div>
+              <div style="padding:8px;font-size:13px">31</div>
+            </div>
+            <!-- Legend -->
+            <div style="display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+              <div class="flex-center gap-8"><span style="width:8px;height:8px;border-radius:50%;background:var(--primary)"></span><span style="font-size:11px;color:var(--text-muted)">ทดลองขับ</span></div>
+              <div class="flex-center gap-8"><span style="width:8px;height:8px;border-radius:50%;background:var(--warning)"></span><span style="font-size:11px;color:var(--text-muted)">ประชุมเจรจา</span></div>
+              <div class="flex-center gap-8"><span style="width:8px;height:8px;border-radius:50%;background:var(--success)"></span><span style="font-size:11px;color:var(--text-muted)">ส่งมอบ</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TODAY'S SCHEDULE -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-clock card-icon"></i>
+            <h3>นัดวันนี้ — 18 มีนาคม 2569</h3>
+          </div>
+          <div class="card-body" style="padding:0">
+            <!-- Time Slots -->
+            <div style="display:flex;flex-direction:column">
+              <div style="display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.05)">
+                <div style="width:50px;text-align:right;font-size:11px;color:var(--text-muted);padding-top:2px">09:00</div>
+                <div style="width:3px;background:var(--primary);border-radius:4px;flex-shrink:0"></div>
+                <div style="flex:1;background:rgba(255,107,0,0.1);border-radius:8px;padding:10px;border-left:3px solid var(--primary)">
+                  <div class="text-bold" style="font-size:13px">ทดลองขับ — Honda Civic 2023</div>
+                  <div class="text-muted" style="font-size:11px;margin-top:2px">มาลี วงษ์ทอง · สาขาชิดลม · กมล</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.05)">
+                <div style="width:50px;text-align:right;font-size:11px;color:var(--text-muted);padding-top:2px">10:30</div>
+                <div style="width:3px;background:var(--warning);border-radius:4px;flex-shrink:0"></div>
+                <div style="flex:1;background:rgba(243,156,18,0.1);border-radius:8px;padding:10px;border-left:3px solid var(--warning)">
+                  <div class="text-bold" style="font-size:13px">เจรจาราคา — BMW 320i</div>
+                  <div class="text-muted" style="font-size:11px;margin-top:2px">วิไล ดีงาม · สาขาบางนา · พิมล</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.05)">
+                <div style="width:50px;text-align:right;font-size:11px;color:var(--text-muted);padding-top:2px">13:00</div>
+                <div style="width:3px;background:var(--info);border-radius:4px;flex-shrink:0"></div>
+                <div style="flex:1;background:rgba(52,152,219,0.1);border-radius:8px;padding:10px;border-left:3px solid var(--info)">
+                  <div class="text-bold" style="font-size:13px">ยื่นเอกสารไฟแนนซ์</div>
+                  <div class="text-muted" style="font-size:11px;margin-top:2px">ประยงค์ ใจดี · สาขาบางนา · นิภา</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;padding:12px 16px">
+                <div style="width:50px;text-align:right;font-size:11px;color:var(--text-muted);padding-top:2px">15:00</div>
+                <div style="width:3px;background:var(--success);border-radius:4px;flex-shrink:0"></div>
+                <div style="flex:1;background:rgba(46,204,113,0.1);border-radius:8px;padding:10px;border-left:3px solid var(--success)">
+                  <div class="text-bold" style="font-size:13px">ส่งมอบรถ — Mazda CX-5</div>
+                  <div class="text-muted" style="font-size:11px;margin-top:2px">สุรชัย เพชรงาม · สาขาชิดลม · ธนา</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPCOMING APPOINTMENTS TABLE -->
+      <div class="card mt-20">
+        <div class="card-header">
+          <i class="fas fa-calendar-check card-icon"></i>
+          <h3>นัดหมายที่กำลังจะมาถึง</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>วันที่/เวลา</th><th>ลูกค้า</th><th>รถยนต์</th><th>ประเภท</th><th>พนักงาน</th><th>สาขา</th><th>สถานะ</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="text-bold">18 มี.ค.</div><div class="text-muted" style="font-size:11px">09:00 น.</div></td>
+                <td class="text-bold">มาลี วงษ์ทอง</td>
+                <td>Honda Civic 2023</td>
+                <td><span class="badge inprogress">ทดลองขับ</span></td>
+                <td>กมล</td>
+                <td>ชิดลม</td>
+                <td><span class="badge waiting">รอ</span></td>
+                <td><div class="table-actions">
+                  <button class="icon-btn" onclick="showToast('ยืนยันนัดหมาย')"><i class="fas fa-check"></i></button>
+                  <button class="icon-btn danger"><i class="fas fa-times"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><div class="text-bold">19 มี.ค.</div><div class="text-muted" style="font-size:11px">14:00 น.</div></td>
+                <td class="text-bold">กนกวรรณ สุขสบาย</td>
+                <td>Mercedes C300 2023</td>
+                <td><span class="badge inprogress">ทดลองขับ</span></td>
+                <td>ธนา</td>
+                <td>บางนา</td>
+                <td><span class="badge available">ยืนยันแล้ว</span></td>
+                <td><div class="table-actions">
+                  <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                  <button class="icon-btn danger"><i class="fas fa-times"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><div class="text-bold">21 มี.ค.</div><div class="text-muted" style="font-size:11px">10:00 น.</div></td>
+                <td class="text-bold">สมชาย มีสุข</td>
+                <td>BMW 5-Series 2024</td>
+                <td><span class="badge warning">เจรจาราคา</span></td>
+                <td>กมล</td>
+                <td>บางนา</td>
+                <td><span class="badge waiting">รอ</span></td>
+                <td><div class="table-actions">
+                  <button class="icon-btn"><i class="fas fa-check"></i></button>
+                  <button class="icon-btn danger"><i class="fas fa-times"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ADD APPOINTMENT MODAL -->
+<div class="modal-overlay" id="addApptModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-calendar-plus" style="color:var(--primary);margin-right:10px"></i>สร้างนัดหมายใหม่</h2>
+      <button class="modal-close" onclick="closeModal('addApptModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group-modal">
+        <label>ลูกค้า *</label>
+        <select class="form-select"><option>-- เลือกลูกค้า --</option><option>สมชาย มีสุข</option><option>มาลี วงษ์ทอง</option></select>
+      </div>
+      <div class="form-group-modal">
+        <label>รถยนต์ที่สนใจ</label>
+        <select class="form-select"><option>-- เลือกรถ --</option><option>Toyota Camry 2024</option><option>Honda Civic 2023</option></select>
+      </div>
+      <div class="form-group-modal">
+        <label>ประเภทนัดหมาย</label>
+        <select class="form-select">
+          <option>ทดลองขับ</option>
+          <option>เจรจาราคา</option>
+          <option>ยื่นเอกสาร</option>
+          <option>ส่งมอบรถ</option>
+          <option>อื่นๆ</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group-modal"><label>วันที่</label><input type="date" class="form-control"/></div>
+        <div class="form-group-modal"><label>เวลา</label><input type="time" class="form-control"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group-modal">
+          <label>พนักงาน</label>
+          <select class="form-select"><option>กมล</option><option>พิมล</option><option>นิภา</option><option>ธนา</option></select>
+        </div>
+        <div class="form-group-modal">
+          <label>สาขา</label>
+          <select class="form-select"><option>สาขาบางนา</option><option>สาขาชิดลม</option><option>สาขาลาดกระบัง</option></select>
+        </div>
+      </div>
+      <div class="form-group-modal"><label>หมายเหตุ</label><textarea class="form-control" placeholder="หมายเหตุ..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('addApptModal')">ยกเลิก</button>
+      <button class="topbar-btn primary" onclick="showToast('บันทึกนัดหมายสำเร็จ!');closeModal('addApptModal')"><i class="fas fa-save"></i> บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

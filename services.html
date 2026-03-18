@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>บริการ & ราคา - Sakonwatt SKT Autocar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box"><i class="fas fa-car"></i></div>
+      <div class="logo-text"><h2>Sakonwatt SKT Autocar</h2><p>ระบบจัดการร้านขายรถ</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">หลัก</div>
+        <a class="nav-item" href="dashboard.html"><i class="fas fa-th-large"></i> แดชบอร์ด</a>
+        <a class="nav-item" href="cars.html"><i class="fas fa-car"></i> รถยนต์</a>
+        <a class="nav-item" href="customers.html"><i class="fas fa-users"></i> ลูกค้า</a>
+        <a class="nav-item" href="queue.html"><i class="fas fa-tasks"></i> คิว / งาน <span class="nav-badge">5</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">การขาย</div>
+        <a class="nav-item" href="pos.html"><i class="fas fa-cash-register"></i> จุดขาย (POS)</a>
+        <a class="nav-item" href="appointments.html"><i class="fas fa-calendar-check"></i> นัดหมาย</a>
+        <a class="nav-item active" href="services.html"><i class="fas fa-cogs"></i> บริการ & ราคา</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">รายงาน</div>
+        <a class="nav-item" href="reports.html"><i class="fas fa-chart-bar"></i> รายงาน</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-detail"><div class="name">Admin</div><div class="role">ผู้ดูแลระบบ</div></div>
+        <button class="logout-btn" onclick="location.href='index.html'"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title"><h1>บริการ & ราคา</h1><p>จัดการรายการบริการและอัตราค่าธรรมเนียม</p></div>
+      <div class="topbar-actions">
+        <button class="topbar-btn primary" onclick="openModal('addServiceModal')">
+          <i class="fas fa-plus"></i> เพิ่มบริการ
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- CATEGORIES -->
+      <div class="service-category-tabs mb-20">
+        <button class="cat-tab active" onclick="setCatTab(this)">ทั้งหมด</button>
+        <button class="cat-tab" onclick="setCatTab(this)">การขายรถ</button>
+        <button class="cat-tab" onclick="setCatTab(this)">บริการหลังการขาย</button>
+        <button class="cat-tab" onclick="setCatTab(this)">ค่าธรรมเนียม</button>
+        <button class="cat-tab" onclick="setCatTab(this)">ประกันภัย</button>
+      </div>
+
+      <!-- SERVICE GRID -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px">
+
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:20px">🚗</span>
+            <h3>บริการขายรถ</h3>
+            <span class="badge available">เปิดใช้</span>
+          </div>
+          <div class="card-body">
+            <div class="text-muted" style="font-size:12px;margin-bottom:12px">บริการหลักในการซื้อ-ขายรถยนต์</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="text-primary text-bold" style="font-size:18px">ตามราคารถ</span>
+              <div class="table-actions">
+                <button class="icon-btn" onclick="openModal('addServiceModal')"><i class="fas fa-edit"></i></button>
+                <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:20px">📋</span>
+            <h3>ค่าโอนกรรมสิทธิ์</h3>
+            <span class="badge available">เปิดใช้</span>
+          </div>
+          <div class="card-body">
+            <div class="text-muted" style="font-size:12px;margin-bottom:12px">ค่าดำเนินการโอนทะเบียนรถ</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="text-primary text-bold" style="font-size:18px">฿5,000</span>
+              <div class="table-actions">
+                <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:20px">🔍</span>
+            <h3>ตรวจสภาพรถ</h3>
+            <span class="badge available">เปิดใช้</span>
+          </div>
+          <div class="card-body">
+            <div class="text-muted" style="font-size:12px;margin-bottom:12px">ตรวจสภาพรถก่อนส่งมอบ</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="text-primary text-bold" style="font-size:18px">฿2,000</span>
+              <div class="table-actions">
+                <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:20px">🚿</span>
+            <h3>ล้างรถส่งมอบ</h3>
+            <span class="badge available">เปิดใช้</span>
+          </div>
+          <div class="card-body">
+            <div class="text-muted" style="font-size:12px;margin-bottom:12px">ล้างและทำความสะอาดก่อนส่ง</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="text-primary text-bold" style="font-size:18px">฿1,500</span>
+              <div class="table-actions">
+                <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:20px">🛡️</span>
+            <h3>ประกันภัยชั้น 1</h3>
+            <span class="badge available">เปิดใช้</span>
+          </div>
+          <div class="card-body">
+            <div class="text-muted" style="font-size:12px;margin-bottom:12px">ประกันภัยรถยนต์ชั้น 1 ต่อปี</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="text-primary text-bold" style="font-size:18px">฿15,000</span>
+              <div class="table-actions">
+                <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:20px">🏦</span>
+            <h3>ค่าดำเนินการไฟแนนซ์</h3>
+            <span class="badge available">เปิดใช้</span>
+          </div>
+          <div class="card-body">
+            <div class="text-muted" style="font-size:12px;margin-bottom:12px">ค่าบริการยื่นสินเชื่อรถยนต์</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="text-primary text-bold" style="font-size:18px">฿3,000</span>
+              <div class="table-actions">
+                <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border:1px dashed var(--border);cursor:pointer" onclick="openModal('addServiceModal')">
+          <div class="card-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:120px">
+            <i class="fas fa-plus-circle" style="font-size:32px;color:var(--border);margin-bottom:10px"></i>
+            <p class="text-muted" style="font-size:13px">เพิ่มบริการใหม่</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES TABLE -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-list card-icon"></i>
+          <h3>รายการบริการทั้งหมด</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>รายการ</th><th>หมวดหมู่</th><th>ราคา</th><th>ใช้ใน POS</th><th>สถานะ</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="text-bold">ค่าโอนกรรมสิทธิ์</div><div class="text-muted" style="font-size:11px">ดำเนินการโอนทะเบียน</div></td>
+                <td>ค่าธรรมเนียม</td>
+                <td class="text-primary text-bold">฿5,000</td>
+                <td><i class="fas fa-check-circle" style="color:var(--success)"></i></td>
+                <td><span class="badge available">เปิดใช้</span></td>
+                <td><div class="table-actions">
+                  <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                  <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><div class="text-bold">ตรวจสภาพรถ</div><div class="text-muted" style="font-size:11px">ก่อนส่งมอบ</div></td>
+                <td>บริการหลังการขาย</td>
+                <td class="text-primary text-bold">฿2,000</td>
+                <td><i class="fas fa-check-circle" style="color:var(--success)"></i></td>
+                <td><span class="badge available">เปิดใช้</span></td>
+                <td><div class="table-actions">
+                  <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                  <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><div class="text-bold">ล้างรถส่งมอบ</div><div class="text-muted" style="font-size:11px">ทำความสะอาดก่อนส่ง</div></td>
+                <td>บริการหลังการขาย</td>
+                <td class="text-primary text-bold">฿1,500</td>
+                <td><i class="fas fa-check-circle" style="color:var(--success)"></i></td>
+                <td><span class="badge available">เปิดใช้</span></td>
+                <td><div class="table-actions">
+                  <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                  <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><div class="text-bold">ประกันภัยชั้น 1</div><div class="text-muted" style="font-size:11px">ต่อปี</div></td>
+                <td>ประกันภัย</td>
+                <td class="text-primary text-bold">฿15,000</td>
+                <td><i class="fas fa-check-circle" style="color:var(--success)"></i></td>
+                <td><span class="badge available">เปิดใช้</span></td>
+                <td><div class="table-actions">
+                  <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                  <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><div class="text-bold">ค่าดำเนินการไฟแนนซ์</div><div class="text-muted" style="font-size:11px">ยื่นสินเชื่อ</div></td>
+                <td>ค่าธรรมเนียม</td>
+                <td class="text-primary text-bold">฿3,000</td>
+                <td><i class="fas fa-check-circle" style="color:var(--success)"></i></td>
+                <td><span class="badge available">เปิดใช้</span></td>
+                <td><div class="table-actions">
+                  <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                  <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><div class="text-bold">ฟิล์มกรองแสง</div><div class="text-muted" style="font-size:11px">ติดฟิล์มกรองแสงทั้งคัน</div></td>
+                <td>อุปกรณ์เสริม</td>
+                <td class="text-primary text-bold">฿8,000</td>
+                <td><i class="fas fa-check-circle" style="color:var(--success)"></i></td>
+                <td><span class="badge cancelled">ปิดใช้</span></td>
+                <td><div class="table-actions">
+                  <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                  <button class="icon-btn danger"><i class="fas fa-trash"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ADD SERVICE MODAL -->
+<div class="modal-overlay" id="addServiceModal">
+  <div class="modal" style="width:480px">
+    <div class="modal-header">
+      <h2><i class="fas fa-cog" style="color:var(--primary);margin-right:10px"></i>เพิ่มบริการใหม่</h2>
+      <button class="modal-close" onclick="closeModal('addServiceModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group-modal"><label>ชื่อบริการ *</label><input type="text" class="form-control" placeholder="เช่น ล้างรถส่งมอบ"/></div>
+      <div class="form-group-modal"><label>หมวดหมู่</label>
+        <select class="form-select">
+          <option>การขายรถ</option><option>บริการหลังการขาย</option>
+          <option>ค่าธรรมเนียม</option><option>ประกันภัย</option><option>อุปกรณ์เสริม</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group-modal"><label>ราคา (฿)</label><input type="number" class="form-control" value="0"/></div>
+        <div class="form-group-modal">
+          <label>สถานะ</label>
+          <select class="form-select"><option>เปิดใช้</option><option>ปิดใช้</option></select>
+        </div>
+      </div>
+      <div class="form-group-modal"><label>ไอคอน (Emoji)</label><input type="text" class="form-control" placeholder="🔧"/></div>
+      <div class="form-group-modal"><label>คำอธิบาย</label><textarea class="form-control" placeholder="รายละเอียดบริการ..."></textarea></div>
+      <div class="form-group-modal">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" checked/>
+          แสดงในหน้า POS
+        </label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('addServiceModal')">ยกเลิก</button>
+      <button class="topbar-btn primary" onclick="showToast('เพิ่มบริการสำเร็จ!');closeModal('addServiceModal')"><i class="fas fa-save"></i> บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

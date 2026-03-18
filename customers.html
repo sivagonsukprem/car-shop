@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ลูกค้า - Sakonwatt SKT Autocar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box"><i class="fas fa-car"></i></div>
+      <div class="logo-text"><h2>Sakonwatt SKT Autocar</h2><p>ระบบจัดการร้านขายรถ</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">หลัก</div>
+        <a class="nav-item" href="dashboard.html"><i class="fas fa-th-large"></i> แดชบอร์ด</a>
+        <a class="nav-item" href="cars.html"><i class="fas fa-car"></i> รถยนต์</a>
+        <a class="nav-item active" href="customers.html"><i class="fas fa-users"></i> ลูกค้า</a>
+        <a class="nav-item" href="queue.html"><i class="fas fa-tasks"></i> คิว / งาน <span class="nav-badge">5</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">การขาย</div>
+        <a class="nav-item" href="pos.html"><i class="fas fa-cash-register"></i> จุดขาย (POS)</a>
+        <a class="nav-item" href="appointments.html"><i class="fas fa-calendar-check"></i> นัดหมาย</a>
+        <a class="nav-item" href="services.html"><i class="fas fa-cogs"></i> บริการ & ราคา</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">รายงาน</div>
+        <a class="nav-item" href="reports.html"><i class="fas fa-chart-bar"></i> รายงาน</a>
+        <a class="nav-item" href="#"><i class="fas fa-map-marker-alt"></i> สาขา</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-detail"><div class="name">Admin</div><div class="role">ผู้ดูแลระบบ</div></div>
+        <button class="logout-btn" onclick="location.href='index.html'"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title"><h1>ลูกค้า</h1><p>จัดการข้อมูลลูกค้าและประวัติ</p></div>
+      <div class="topbar-actions">
+        <button class="topbar-btn"><i class="fas fa-file-export"></i> ส่งออก</button>
+        <div class="topbar-icon-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></div>
+        <button class="topbar-btn primary" onclick="openModal('addCustModal')">
+          <i class="fas fa-user-plus"></i> เพิ่มลูกค้าใหม่
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- STAT CARDS -->
+      <div class="stat-cards" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">ลูกค้าทั้งหมด</div>
+            <div class="stat-value">284</div>
+            <div class="stat-sub stat-trend up"><i class="fas fa-arrow-up"></i> +12 เดือนนี้</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-user-check"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">ลูกค้าใหม่วันนี้</div>
+            <div class="stat-value">7</div>
+            <div class="stat-sub text-muted">เพิ่มขึ้น 3 จากเมื่อวาน</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon gold"><i class="fas fa-star"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">ลูกค้า VIP</div>
+            <div class="stat-value">42</div>
+            <div class="stat-sub text-muted">ซื้อมากกว่า 1 คัน</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-redo"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">ลูกค้าที่กลับมา</div>
+            <div class="stat-value">68%</div>
+            <div class="stat-sub text-muted">Repeat purchase</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="filter-bar">
+        <h3><i class="fas fa-search"></i> ค้นหาลูกค้า</h3>
+        <div class="filter-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="form-group">
+            <label class="form-label">ชื่อ / เบอร์โทร / อีเมล</label>
+            <input type="text" class="form-control" id="custSearch" placeholder="ค้นหา..." oninput="filterTable('custSearch','custTable')"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ประเภทลูกค้า</label>
+            <select class="form-select">
+              <option>-- ทั้งหมด --</option>
+              <option>ลูกค้าใหม่</option><option>ลูกค้าประจำ</option><option>VIP</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">สาขา</label>
+            <select class="form-select">
+              <option>-- ทุกสาขา --</option>
+              <option>สาขาบางนา</option><option>สาขาชิดลม</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-actions">
+          <button class="btn-outline"><i class="fas fa-undo"></i> ล้าง</button>
+          <button class="btn-search"><i class="fas fa-search"></i> ค้นหา</button>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-users card-icon"></i>
+          <h3>รายชื่อลูกค้า</h3>
+          <span class="text-muted" style="font-size:12px">แสดง 1-10 จาก 284 รายการ</span>
+        </div>
+        <div class="table-wrap">
+          <table id="custTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ลูกค้า</th>
+                <th>เบอร์โทร</th>
+                <th>ประเภท</th>
+                <th>รถที่ซื้อ</th>
+                <th>ยอดซื้อรวม</th>
+                <th>วันที่ลงทะเบียน</th>
+                <th>การดำเนินการ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-muted">001</td>
+                <td>
+                  <div class="flex-center gap-8">
+                    <div class="customer-avatar" style="background:linear-gradient(135deg,#FF6B00,#e05a00)">ส</div>
+                    <div>
+                      <div class="text-bold">สมชาย มีสุข</div>
+                      <div class="text-muted" style="font-size:11px">somchai@email.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>081-234-5678</td>
+                <td><span class="badge premium">VIP</span></td>
+                <td>3 คัน</td>
+                <td class="text-primary text-bold">฿3,750,000</td>
+                <td class="text-muted">01/01/2567</td>
+                <td>
+                  <div class="table-actions">
+                    <button class="icon-btn" title="ดูรายละเอียด" onclick="openModal('custDetailModal')"><i class="fas fa-eye"></i></button>
+                    <button class="icon-btn" title="แก้ไข" onclick="openModal('addCustModal')"><i class="fas fa-edit"></i></button>
+                    <button class="icon-btn" title="นัดหมาย"><i class="fas fa-calendar-plus"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="text-muted">002</td>
+                <td>
+                  <div class="flex-center gap-8">
+                    <div class="customer-avatar" style="background:linear-gradient(135deg,#3498db,#1a6fa8)">ม</div>
+                    <div>
+                      <div class="text-bold">มาลี วงษ์ทอง</div>
+                      <div class="text-muted" style="font-size:11px">malee@email.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>082-345-6789</td>
+                <td><span class="badge new-cust">ลูกค้าใหม่</span></td>
+                <td>1 คัน</td>
+                <td class="text-primary text-bold">฿850,000</td>
+                <td class="text-muted">15/03/2569</td>
+                <td>
+                  <div class="table-actions">
+                    <button class="icon-btn" title="ดูรายละเอียด" onclick="openModal('custDetailModal')"><i class="fas fa-eye"></i></button>
+                    <button class="icon-btn" title="แก้ไข"><i class="fas fa-edit"></i></button>
+                    <button class="icon-btn" title="นัดหมาย"><i class="fas fa-calendar-plus"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="text-muted">003</td>
+                <td>
+                  <div class="flex-center gap-8">
+                    <div class="customer-avatar" style="background:linear-gradient(135deg,#2ecc71,#1a9e55)">ว</div>
+                    <div>
+                      <div class="text-bold">วิไล ดีงาม</div>
+                      <div class="text-muted" style="font-size:11px">wilai@email.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>083-456-7890</td>
+                <td><span class="badge available">ลูกค้าประจำ</span></td>
+                <td>2 คัน</td>
+                <td class="text-primary text-bold">฿2,100,000</td>
+                <td class="text-muted">20/06/2567</td>
+                <td>
+                  <div class="table-actions">
+                    <button class="icon-btn" onclick="openModal('custDetailModal')"><i class="fas fa-eye"></i></button>
+                    <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                    <button class="icon-btn"><i class="fas fa-calendar-plus"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="text-muted">004</td>
+                <td>
+                  <div class="flex-center gap-8">
+                    <div class="customer-avatar" style="background:linear-gradient(135deg,#9b59b6,#7d3c98)">ป</div>
+                    <div>
+                      <div class="text-bold">ประยงค์ ใจดี</div>
+                      <div class="text-muted" style="font-size:11px">prayong@email.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>084-567-8901</td>
+                <td><span class="badge premium">VIP</span></td>
+                <td>5 คัน</td>
+                <td class="text-primary text-bold">฿7,200,000</td>
+                <td class="text-muted">10/02/2566</td>
+                <td>
+                  <div class="table-actions">
+                    <button class="icon-btn" onclick="openModal('custDetailModal')"><i class="fas fa-eye"></i></button>
+                    <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                    <button class="icon-btn"><i class="fas fa-calendar-plus"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="text-muted">005</td>
+                <td>
+                  <div class="flex-center gap-8">
+                    <div class="customer-avatar" style="background:linear-gradient(135deg,#e74c3c,#c0392b)">ก</div>
+                    <div>
+                      <div class="text-bold">กนกวรรณ สุขสบาย</div>
+                      <div class="text-muted" style="font-size:11px">kanok@email.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>085-678-9012</td>
+                <td><span class="badge new-cust">ลูกค้าใหม่</span></td>
+                <td>0 คัน</td>
+                <td class="text-muted">ยังไม่มีการซื้อ</td>
+                <td class="text-muted">18/03/2569</td>
+                <td>
+                  <div class="table-actions">
+                    <button class="icon-btn" onclick="openModal('custDetailModal')"><i class="fas fa-eye"></i></button>
+                    <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                    <button class="icon-btn"><i class="fas fa-calendar-plus"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">...</button>
+          <button class="page-btn">29</button>
+          <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ADD CUSTOMER MODAL -->
+<div class="modal-overlay" id="addCustModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2><i class="fas fa-user-plus" style="color:var(--primary);margin-right:10px"></i>เพิ่มลูกค้าใหม่</h2>
+      <button class="modal-close" onclick="closeModal('addCustModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group-modal"><label>ชื่อ *</label><input type="text" class="form-control" placeholder="ชื่อ"/></div>
+        <div class="form-group-modal"><label>นามสกุล *</label><input type="text" class="form-control" placeholder="นามสกุล"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group-modal"><label>เบอร์โทร *</label><input type="tel" class="form-control" placeholder="08X-XXX-XXXX"/></div>
+        <div class="form-group-modal"><label>อีเมล</label><input type="email" class="form-control" placeholder="email@example.com"/></div>
+      </div>
+      <div class="form-group-modal"><label>ที่อยู่</label><textarea class="form-control" placeholder="ที่อยู่ติดต่อ..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group-modal">
+          <label>ประเภทลูกค้า</label>
+          <select class="form-select"><option>ลูกค้าใหม่</option><option>ลูกค้าประจำ</option><option>VIP</option></select>
+        </div>
+        <div class="form-group-modal"><label>เลขบัตรประชาชน</label><input type="text" class="form-control" placeholder="X-XXXX-XXXXX-XX-X"/></div>
+      </div>
+      <div class="form-group-modal"><label>หมายเหตุ</label><textarea class="form-control" placeholder="หมายเหตุ..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('addCustModal')">ยกเลิก</button>
+      <button class="topbar-btn primary" onclick="showToast('เพิ่มลูกค้าสำเร็จ!');closeModal('addCustModal')">
+        <i class="fas fa-save"></i> บันทึก
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMER DETAIL MODAL -->
+<div class="modal-overlay" id="custDetailModal">
+  <div class="modal" style="width:620px">
+    <div class="modal-header">
+      <h2><i class="fas fa-user" style="color:var(--primary);margin-right:10px"></i>สมชาย มีสุข — ลูกค้า VIP</h2>
+      <button class="modal-close" onclick="closeModal('custDetailModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;margin-bottom:20px">
+        <div class="customer-avatar" style="width:64px;height:64px;font-size:24px;background:linear-gradient(135deg,#FF6B00,#e05a00)">ส</div>
+        <div>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:4px">สมชาย มีสุข</h3>
+          <p class="text-muted" style="font-size:13px">081-234-5678 · somchai@email.com</p>
+          <p class="text-muted" style="font-size:12px;margin-top:4px">ลูกค้าตั้งแต่ 01/01/2567 · สาขาบางนา</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
+        <div style="background:var(--bg-input);border-radius:8px;padding:14px;text-align:center">
+          <div style="font-size:22px;font-weight:700;color:var(--primary)">3</div>
+          <div style="font-size:11px;color:var(--text-muted)">รถที่ซื้อ</div>
+        </div>
+        <div style="background:var(--bg-input);border-radius:8px;padding:14px;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--success)">฿3.75M</div>
+          <div style="font-size:11px;color:var(--text-muted)">ยอดซื้อรวม</div>
+        </div>
+        <div style="background:var(--bg-input);border-radius:8px;padding:14px;text-align:center">
+          <div style="font-size:22px;font-weight:700;color:var(--gold)">⭐ VIP</div>
+          <div style="font-size:11px;color:var(--text-muted)">ระดับสมาชิก</div>
+        </div>
+      </div>
+      <h4 style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text-muted)">ประวัติการซื้อรถ</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>รถยนต์</th><th>ราคา</th><th>วันที่</th><th>สถานะ</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Toyota Camry 2022</td>
+              <td class="text-primary">฿1,200,000</td>
+              <td class="text-muted">15/01/2567</td>
+              <td><span class="badge sold">ซื้อแล้ว</span></td>
+            </tr>
+            <tr>
+              <td>Honda HR-V 2023</td>
+              <td class="text-primary">฿950,000</td>
+              <td class="text-muted">20/09/2567</td>
+              <td><span class="badge sold">ซื้อแล้ว</span></td>
+            </tr>
+            <tr>
+              <td>BMW 5-Series 2023</td>
+              <td class="text-primary">฿1,600,000</td>
+              <td class="text-muted">10/03/2569</td>
+              <td><span class="badge reserved">จองแล้ว</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('custDetailModal')">ปิด</button>
+      <button class="topbar-btn primary" onclick="closeModal('custDetailModal');openModal('addCustModal')"><i class="fas fa-edit"></i> แก้ไข</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
